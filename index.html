@@ -3,259 +3,420 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LUUP. para organizadores de festivais</title>
-<meta name="description" content="A LUUP. é a app que põe o mapa, o cartaz e as novidades do vosso festival no bolso do público. A configuração é connosco.">
+<title>LUUP. – uma app para festivais, montada e gerida por nós</title>
+<meta name="description" content="A LUUP. é uma app que reúne o mapa ilustrado, o cartaz, as novidades e os amigos do vosso festival num só sítio. Grátis para o público. Nós montamos e gerimos tudo.">
 <meta name="theme-color" content="#070707">
-<link rel="canonical" href="https://www.luuppoint.com/">
+<link rel="canonical" href="https://luuppoint.com/">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LUUP.">
-<meta property="og:url" content="https://www.luuppoint.com/">
-<meta property="og:title" content="LUUP. para organizadores de festivais">
-<meta property="og:description" content="A LUUP. é a app que põe o mapa, o cartaz e as novidades do vosso festival no bolso do público. A configuração é connosco.">
-<meta property="og:image" content="https://www.luuppoint.com/assets/img/og-image.jpg">
+<meta property="og:url" content="https://luuppoint.com/">
+<meta property="og:title" content="LUUP. – uma app para festivais, montada e gerida por nós">
+<meta property="og:description" content="A LUUP. é uma app que reúne o mapa ilustrado, o cartaz, as novidades e os amigos do vosso festival num só sítio. Grátis para o público. Nós montamos e gerimos tudo.">
+<meta property="og:image" content="https://luuppoint.com/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.luuppoint.com/assets/img/og-image.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<meta name="twitter:image" content="https://luuppoint.com/assets/img/og-image.jpg">
 <style>
-html{scroll-behavior:smooth}
-body{margin:0;background:#070707}
-a{color:#f9f9f7}a:hover{color:#bfff00}
-a:focus-visible,button:focus-visible{outline:3px solid #bfff00;outline-offset:3px}
-.sec{padding-left:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px)}
-.shot{flex:0 1 290px;width:100%;max-width:290px;aspect-ratio:4/5;border-radius:26px;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;padding-top:26px;box-sizing:border-box}
-.scr{width:64%;aspect-ratio:9/19.5;border:5px solid #070707;border-bottom:0;border-radius:30px 30px 0 0;overflow:hidden;background:#070707;flex:none;box-shadow:0 20px 48px rgba(0,0,0,.28)}
-.scr svg{display:block;width:100%;height:100%}
-.num{font-size:15px;color:#bfff00;font-weight:600;margin-bottom:16px}
-.h2{text-wrap:balance;margin:0 0 16px;font-size:clamp(34px,4.6vw,52px);line-height:1.02;font-weight:800;letter-spacing:-0.035em}
-.body{margin:0;font-size:19px;line-height:1.5;color:#b0b0b0}
-.fl{display:block;padding:13px 0;font-size:16px;color:#d0d0d0;text-decoration:none}
-.fh{font-size:12px;letter-spacing:.1em;color:#8a8a8a;margin-bottom:8px}
-.pill{display:inline-block;border:2px solid #070707;color:#070707;border-radius:999px;padding:13px 24px;font-size:15px;font-weight:600;text-decoration:none}
-.pill2{display:inline-flex;align-items:center;gap:8px;border:2px solid #f9f9f7;color:#f9f9f7;border-radius:999px;padding:12px 20px;min-height:48px;box-sizing:border-box;font-size:15px;font-weight:600;text-decoration:none}
-.ic{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:2px solid #f9f9f7;border-radius:50%;color:#f9f9f7;box-sizing:border-box}
-.ic:hover{background:#bfff00;border-color:#bfff00;color:#070707}
-.fl2{display:inline-block;padding:13px 0;color:#d0d0d0;text-decoration:none}
-.pill2:hover{background:#bfff00;border-color:#bfff00;color:#070707}
-.lt{background:#f9f9f7;color:#070707}
-.lt .num{display:inline-block;background:#bfff00;color:#070707;padding:4px 12px;border-radius:999px;margin-bottom:20px}
-.lt .body{color:#454545;font-size:18px}
-.lt .h2{font-size:clamp(26px,2.8vw,34px);font-weight:700;letter-spacing:-0.02em;line-height:1.1}
-.lt2{background:#f7e5bc;color:#070707}
-.lt2 .card{background:#f9f9f7}
-.lt2 .card p{color:#454545}
-.why{flex:1 1 260px;border-top:2px solid #070707;padding:24px 32px 8px 0;box-sizing:border-box}
-.why b{display:block;font-size:clamp(36px,4.4vw,56px);line-height:1;font-weight:800;letter-spacing:-0.04em;margin-bottom:12px}
-.why p{margin:0;font-size:18px;line-height:1.45;color:#454545}
-.msg{display:flex;align-items:flex-end;gap:10px;max-width:94%}
-.msg p{margin:0;background:#f9f9f7;border:1px solid rgba(7,7,7,.12);border-radius:20px 20px 20px 6px;padding:12px 16px;font-size:clamp(16px,1.6vw,19px);line-height:1.35;font-weight:600}
-.msg .av{width:28px;height:28px;border-radius:50%;flex:none}
-.msg.me{align-self:flex-end;flex-direction:row-reverse}
-.msg.me p{background:#bfff00;border-color:#bfff00;border-radius:20px 20px 6px 20px;font-weight:800}
-.step2{flex:1 1 240px;display:flex;flex-direction:column;align-items:center;gap:20px}
-.slogan{font-family:Archivo,Helvetica,Arial,sans-serif}
-.dot{display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;background:#bfff00;color:#070707;font-size:28px;font-weight:800}
-.step2 p{text-wrap:balance;margin:0;font-size:clamp(17px,1.6vw,21px);line-height:1.3;max-width:12em;font-weight:600}
-.card{flex:1 1 280px;background:#151515;border-radius:28px;padding:32px;min-height:180px;box-sizing:border-box}
-.card h3{margin:0 0 10px;font-size:22px;font-weight:800;letter-spacing:-0.01em}
-.card p{margin:0;font-size:17px;line-height:1.5;color:#b0b0b0}
-.step{flex:1 1 240px}
-.step b{display:block;font-size:56px;line-height:1;font-weight:800;letter-spacing:-0.04em;margin-bottom:12px}
-.step p{margin:0;font-size:19px;line-height:1.4}
-</style>
-<style>
-/* media slots (files live in assets/): hero video fills the 4:5 panel; 'contain' never crops (switch to 'cover' once the final 4:5 hero video is in) */
-.hero-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#070707}
-.scr img{display:block;width:100%;height:100%;object-fit:cover}
-.founders{display:block;flex:none;width:120px;height:120px;border-radius:50%;object-fit:cover;border:1px solid #333;background:#1d1d1d}
-.lb{border:1px solid #333;border-radius:999px;padding:10px 14px;min-height:44px;min-width:44px;font:600 14px Archivo,Helvetica,Arial,sans-serif;cursor:pointer;background:transparent;color:#d0d0d0}
-.lb[aria-pressed="true"]{background:#bfff00;color:#070707;border-color:#bfff00}
-.mail{color:#070707;text-underline-offset:3px}
-.mail:hover{color:#070707;text-decoration-thickness:2px}
+@font-face{font-family:Archivo;font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/archivo-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Archivo;font-weight:600;font-style:normal;font-display:swap;src:url(assets/fonts/archivo-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Archivo;font-weight:800;font-style:normal;font-display:swap;src:url(assets/fonts/archivo-latin-800-normal.woff2) format("woff2")}
+:root{--k:#070707;--w:#f9f9f7;--g:#bfff00;--gut:max(24px,calc((100vw - 1180px) / 2))}
+*{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--k);color:var(--w);font-family:Archivo,Helvetica,Arial,sans-serif;font-weight:400;line-height:1.45;overflow-x:clip}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ol{margin:0}
+h1,.intro-h,.cta-h,.sign{word-spacing:.07em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.paper a:focus-visible{outline-color:var(--k)}
+.wrap{padding-inline:var(--gut)}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-top:22px;padding-bottom:22px}
+.brand{display:flex;flex-direction:column;align-items:center;gap:6px;width:max-content}
+.brand img{height:40px;width:auto}
+.slogan{font-size:13px;line-height:1.2;letter-spacing:.02em;color:var(--w)}
+.langs{display:flex;gap:8px}
+.lb{border:1px solid #3a3a3a;border-radius:999px;padding:10px 16px;min-height:44px;min-width:44px;font:600 14px Archivo,Helvetica,Arial,sans-serif;cursor:pointer;background:transparent;color:#d0d0d0}
+.lb[aria-pressed="true"]{background:var(--w);color:var(--k);border-color:var(--w)}
+
+/* buttons (lime = act) */
+.pill{display:inline-block;background:var(--g);color:var(--k);border-radius:999px;padding:17px 32px;font-size:18px;font-weight:600;text-decoration:none}
+.pill:hover{background:var(--w)}
+.pill.big{display:block;width:max-content;padding:22px 44px;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.addr{display:block;width:max-content;margin-top:18px;font-size:19px;text-underline-offset:4px;color:var(--w)}
+.addr:hover{color:var(--g)}
+.addr.big{font-size:clamp(20px,4.6vw,26px);font-weight:600;margin-top:22px}
+
+/* hero */
+.hero{display:grid;gap:40px;align-items:center;padding-top:24px;padding-bottom:88px}
+.hero h1{font-weight:800;font-size:clamp(46px,9vw,96px);line-height:.95;letter-spacing:-.04em;margin-bottom:28px;text-wrap:balance}
+.sub{font-size:clamp(19px,2.4vw,23px);line-height:1.45;color:#b0b0b0;max-width:34ch;margin-bottom:32px}
+.hero-media{position:relative;aspect-ratio:4/5;width:min(100%,560px);background:var(--k);justify-self:center}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--k)}
+
+/* white paper */
+.paper{background:var(--w);color:var(--k);padding-top:clamp(72px,10vw,128px)}
+.intro-h{font-weight:800;font-size:clamp(46px,10vw,124px);line-height:.92;letter-spacing:-.042em;margin-bottom:clamp(40px,6vw,72px);text-wrap:balance}
+.intro-h span:last-child{display:block}
+.qa{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;border-top:4px solid var(--k);padding-top:40px;position:relative}
+.qa-text{display:flex;flex-direction:column;padding-bottom:8px;min-width:0}
+.bubs{margin-bottom:26px}
+.bub{display:flex;align-items:flex-end;gap:10px;margin:0 0 10px}
+.bub i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--g);border:2px solid var(--k)}
+.bub p{background:var(--k);color:var(--w);padding:12px 18px 13px;border-radius:20px 20px 20px 6px;font-weight:600;font-size:17px;line-height:1.3;max-width:30ch}
+.sign{display:block;width:max-content;max-width:calc(100% + var(--gut));background:var(--k);color:var(--w);font-weight:800;font-size:clamp(28px,4.4vw,58px);line-height:1.02;letter-spacing:-.035em;padding:.4em .55em .45em;margin:0 0 20px;text-wrap:balance}
+.sign span{margin-right:.35em}
+.sign .arr{display:inline-block;height:.55em;width:auto;vertical-align:-.02em}
+.sign.bl{margin-left:calc(var(--gut) * -1);padding-left:calc(var(--gut) + .55em)}
+.sign.br{margin-right:calc(var(--gut) * -1);padding-right:calc(var(--gut) + .55em);margin-left:auto}
+.sp{font-size:clamp(18px,2.2vw,21px);line-height:1.45;color:#454545;max-width:36ch}
+.ph{align-self:end}
+.phone{width:min(300px,76%);margin-inline:auto;aspect-ratio:9/15.2;border:6px solid var(--k);border-bottom:0;border-radius:38px 38px 0 0;overflow:hidden;background:#000}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.punch{border-top:4px solid var(--k);padding:clamp(40px,6vw,64px) 0 clamp(72px,9vw,112px)}
+.punch .wrap{display:flex;justify-content:flex-end}
+.reply{background:var(--g);color:var(--k);border:3px solid var(--k);border-radius:28px 28px 6px 28px;padding:14px 26px 16px;font-weight:800;font-size:clamp(24px,3.6vw,40px);line-height:1.1;letter-spacing:-.03em}
+
+/* black close (includes the footer) */
+.close{--mw:clamp(116px,13vw,170px);position:relative;background:var(--k);padding-top:clamp(88px,11vw,136px)}
+.close::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:repeating-linear-gradient(90deg,var(--g) 0 12px,transparent 12px 32px)}
+.perch{position:absolute;left:var(--gut);top:1px;transform:translateY(-100%);width:clamp(76px,9vw,124px);height:auto;color:var(--k)}
+.walker{display:none;position:absolute;left:calc(var(--gut) - var(--mw) * .09);top:2.5px;transform:translateY(-95.20%);width:var(--mw);height:auto;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .perch{display:none}
+  .walker{display:block}
+  .close::before{--fp:calc(var(--mw) * .1638);background:linear-gradient(90deg,var(--g) 0 46%,transparent 46%) 0 0/var(--fp) 100% repeat-x;animation:floor 1.6s linear infinite}
+}
+@keyframes floor{to{background-position-x:calc(var(--fp) * 2)}}
+.cta-act .addr.big{display:flex;align-items:center;min-height:44px}
+.cta-grid{display:grid;gap:64px}
+.cta-h{font-weight:800;font-size:clamp(44px,8vw,96px);line-height:.95;letter-spacing:-.04em;margin-bottom:24px;text-wrap:balance}
+.cta-p{font-size:clamp(19px,2.4vw,23px);color:#b0b0b0;max-width:32ch;margin-bottom:36px}
+.next h3{font-weight:600;font-size:13px;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;color:#8a8a8a;margin-bottom:28px}
+.steps{list-style:none;padding:0 0 0 34px;background:repeating-linear-gradient(180deg,var(--g) 0 10px,transparent 10px 26px) left top/4px 100% no-repeat}
+.steps li{display:flex;align-items:baseline;gap:20px;margin:0 0 30px;font-size:clamp(20px,2.6vw,24px);font-weight:600;line-height:1.25}
+.steps li:last-child{margin-bottom:0}
+.steps b{font-weight:800;font-size:clamp(40px,6vw,56px);line-height:1;letter-spacing:-.05em;min-width:1ch;color:var(--w)}
+.founders{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:clamp(72px,9vw,112px);padding-top:40px;border-top:1px solid #3a3a3a}
+.founders img{width:132px;height:132px;object-fit:cover;background:#1d1d1d;flex:none}
+.founders div{flex:1 1 300px;max-width:640px}
+.founders h3{font-weight:800;font-size:clamp(26px,3.6vw,34px);line-height:1.05;letter-spacing:-.03em;margin-bottom:10px}
+.founders p{font-size:18px;line-height:1.5;color:#b0b0b0}
+.foot{margin-top:clamp(72px,9vw,112px);padding:32px 0 40px;border-top:1px solid #262626}
+.foot-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px 48px;flex-wrap:wrap}
+.att{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8a8a8a;margin-bottom:12px}
+.foot-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pill2{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--w);color:var(--w);border-radius:999px;padding:11px 18px;min-height:46px;font-size:15px;font-weight:600;text-decoration:none}
+.pill2:hover{background:var(--g);border-color:var(--g);color:var(--k)}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:2px solid var(--w);border-radius:50%;color:var(--w)}
+.ic:hover{background:var(--g);border-color:var(--g);color:var(--k)}
+.legal{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-top:40px;font-size:14px;color:#8a8a8a}
+.legal-l{display:flex;gap:24px;flex-wrap:wrap}
+.legal a{color:#b0b0b0;padding:8px 0;text-decoration:none}
+.legal a:hover{color:var(--w)}
+
+@media (max-width:899px){
+  .sign.rev .arr,.sign .arr{transform:rotate(90deg);margin-left:.1em}
+  .sign span{margin-right:.2em}
+  .brand img{height:36px}
+}
+@media (min-width:900px){
+  .hero{grid-template-columns:1.05fr .95fr;gap:48px}
+  .qa{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;align-items:end;padding-top:0}
+  .qa-text{align-self:center;padding:64px 0}
+  .qa.flip .ph{order:-1}
+  .sign.rev .arr{transform:scaleX(-1)}
+  .cta-grid{grid-template-columns:1.2fr .8fr;gap:96px;align-items:start}
+}
+
+/* ===== review2 overrides ===== */
+:root{--grey:#8a8a86;--gap:clamp(108px,12vw,168px)}
+/* type scale: h1 96 > cta 96 (bookends) > intro h2 76 > sign 54 > lede 23 > sub 21 */
+.hero{padding-bottom:clamp(56px,7vw,88px)}
+.hero-media{aspect-ratio:1/1;width:min(100%,600px)}
+.hero-video{object-fit:cover;object-position:50% 64%}
+@media (min-width:900px){.hero{min-height:min(calc(100svh - 88px),820px)}}
+.paper{padding-top:clamp(64px,8vw,112px)}
+.intro-h{font-size:clamp(36px,4.9vw,70px);line-height:1;letter-spacing:-.04em;margin-bottom:clamp(36px,5vw,64px)}
+.intro-h .old{position:relative;display:inline-block;color:var(--grey)}
+.intro-h .old svg{position:absolute;left:-1.5%;top:60%;width:103%;height:.3em;transform:translateY(-50%);overflow:visible;color:var(--k)}
+.intro-h .old svg path{stroke-width:.085em}
+.qa{border-top-width:4px}
+.sign{font-size:clamp(30px,3.9vw,54px);line-height:1.04;padding:.42em .6em .5em;margin:0 0 22px;position:relative}
+.sign.bl{padding-left:calc(var(--gut) + .6em)}
+.sign.br{padding-right:calc(var(--gut) + .6em);padding-left:.6em;margin-left:0}
+.sign .t::before{content:"\201C";color:var(--g)}
+.sign .t::after{content:"\201D";color:var(--g)}
+.sign .arr-d{display:none}
+.arr-m{display:block;width:56px;height:112px;margin:0 0 12px 24px;color:var(--k)}
+.sp{font-size:clamp(18px,2.1vw,21px);color:#454545;max-width:34ch}
+.sp strong{display:block;font-weight:600;color:var(--k);font-size:1.1em;margin-bottom:.15em}
+.phone{width:min(330px,76%)}
+@media (min-width:900px){
+  .qa{column-gap:var(--gap);grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .qa.flip{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .sign.bl,.sign.br{width:calc(100% + var(--gut));max-width:none}
+  .sign .arr-d{display:block;position:absolute;top:50%;left:calc(100% + 14px);width:calc(var(--gap) - 22px);height:auto;transform:translateY(-50%);color:var(--k)}
+  .sign.br .arr-d{left:auto;right:calc(100% + 14px);transform:translateY(-50%) scaleX(-1)}
+  .arr-m{display:none}
+  .phone{margin-inline:0 auto}
+  .qa.flip .phone{margin-inline:auto 0}
+}
+
+/* close: headline across, action row below */
+.cta-h{font-size:clamp(44px,7.2vw,96px)}
+.cta-row{display:flex;align-items:flex-start;gap:clamp(20px,3vw,44px);flex-wrap:wrap;margin-top:clamp(28px,4vw,44px)}
+.cta-row .cta-p{margin:0;max-width:30ch}
+.cta-arr{display:none;color:var(--g);width:clamp(110px,11vw,150px);height:auto;flex:none;margin-top:-5px}
+.cta-act{display:flex;flex-direction:column;align-items:flex-start}
+.cta-act .addr.big{margin-top:16px}
+@media (min-width:900px){.cta-arr{display:block}.cta-row{flex-wrap:nowrap}}
+.founders{margin-top:clamp(72px,9vw,104px)}
+/* footer contact */
+.foot-mail .att{margin-bottom:8px}
+.foot-mail .addr{margin-top:0;font-size:17px}
+.cta-act .pill.big{margin:0}
+.intro-h{line-height:1.08}
+.sub{text-wrap:pretty}
+
+
+/* round 3 */
+.sub{max-width:38ch}
+.sp{max-width:40ch}
+.founders div{max-width:680px}
+.founders .about-b{color:var(--w);font-weight:600;margin-top:14px}
+.foot-row{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:start;justify-content:normal}
+.fcol .att,.foot-mail .att{margin:0 0 14px}
+.fcol .addr{margin-top:0;font-size:17px}
+.foot .brand{align-items:flex-start}
+@media (min-width:900px){
+  .foot-row{grid-template-columns:1.1fr 1.2fr .8fr 1.5fr;gap:40px}
+}
+.phone{width:min(360px,80%)}
+
+/* round 5: skills pass */
+.top .brand{align-items:flex-start}
+.vctl{position:absolute;right:12px;bottom:12px;z-index:2;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #3a3a3a;background:rgba(7,7,7,.72);color:#d0d0d0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.vctl[hidden]{display:none}
+.vctl:hover{background:var(--g);border-color:var(--g);color:var(--k)}
+.vctl .i-play{display:none}
+.vctl.is-paused .i-play{display:block}
+.vctl.is-paused .i-pause{display:none}
+.fcol .addr{display:inline-flex;align-items:center;min-height:44px}
+.legal{align-items:center}
+.legal a{display:inline-flex;align-items:center;min-height:44px;padding:0}
+@media (prefers-reduced-motion:no-preference){
+  .pill,.pill2,.ic,.vctl,.lb{transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+  .pill:active,.pill2:active,.ic:active,.lb:active,.vctl:active{transform:scale(.97)}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+  .pill:hover,.pill2:hover,.ic:hover{transform:translateY(-2px)}
+  .pill:active,.pill2:active,.ic:active{transform:translateY(0) scale(.97)}
+}
+
+/* round 8: steps live in the black close; the white page ends on a line the last phone stands on */
+:root{--hg:40px}
+.paper-end{border-top:4px solid var(--k);height:clamp(112px,12vw,150px)}
+.steps-c{list-style:none;padding:0;margin:clamp(36px,5vw,64px) 0 0;display:grid;gap:28px;max-width:980px}
+.steps-c li{position:relative;display:flex;gap:18px;align-items:center;font-weight:600;font-size:clamp(20px,2.1vw,24px);line-height:1.25;letter-spacing:-.01em;color:var(--w)}
+.steps-c b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--g);color:var(--k);font-weight:800;font-size:26px;line-height:1;letter-spacing:0}
+.steps-c span{max-width:11em;text-wrap:balance}
+.steps-c .arr{display:none;color:var(--g)}
+@media (min-width:900px){
+  .steps-c{grid-template-columns:repeat(3,1fr);gap:0 var(--hg)}
+  .steps-c li{flex-direction:column;align-items:flex-start;gap:20px}
+  .steps-c b{width:68px;height:68px;font-size:30px}
+  .steps-c .arr{display:block;position:absolute;top:34px;left:calc(100% + var(--hg) / 2 - 55px);width:110px;height:auto;transform:translateY(-50%)}
+}
+.steps-c + .cta-row{margin-top:clamp(56px,7vw,88px)}
+.founders p strong{color:var(--w);font-weight:800}
+.cta-p{text-wrap:balance}
+
+/* round 9: logo-only lockups, language dropdown, invisible video control */
+.top{align-items:center}
+.langs{position:relative;display:block}
+.lang-cur{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:10px 14px 10px 16px;border:1px solid #3a3a3a;border-radius:999px;background:transparent;color:var(--w);font:600 14px Archivo,Helvetica,Arial,sans-serif;cursor:pointer}
+.lang-cur:hover{border-color:var(--w)}
+.lang-cur svg{flex:none}
+@media (prefers-reduced-motion:no-preference){.lang-cur svg{transition:transform .18s ease}}
+.lang-cur[aria-expanded="true"] svg{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;list-style:none;margin:0;padding:6px;min-width:168px;background:var(--k);border:1px solid #3a3a3a;border-radius:24px}
+.lang-menu[hidden]{display:none}
+.lang-menu .lb{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:44px;padding:10px 16px;border:0;border-radius:999px;background:transparent;color:#d0d0d0;font:600 15px Archivo,Helvetica,Arial,sans-serif;text-align:left;cursor:pointer}
+.lang-menu .lb:hover{background:#1d1d1d;color:var(--w)}
+.lang-menu .lb[aria-current="true"]{background:var(--w);color:var(--k)}
+.hero-video{cursor:pointer}
+.vctl{opacity:0}
+.hero-media:hover .vctl,.vctl:focus-visible,.vctl.is-paused{opacity:1}
+@media (prefers-reduced-motion:no-preference){.vctl{transition:opacity .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}}
+
 </style>
 </head>
 <body>
-<div style="font-family: Archivo, Helvetica, Arial, sans-serif; color: #f9f9f7; background: #070707">
-
-<div class="sec" style="position: relative; background: #070707; padding-top: 12px; padding-bottom: 12px">
-<div style="max-width: 1360px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px">
-<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
-<img src="assets/img/luup-logo.png" alt="LUUP." style="display: block; height: 34px; width: auto">
-<div class="slogan" style="font-size: 13px; line-height: 1.2; letter-spacing: 0.02em; color: #f9f9f7">Feeling lost is optional.</div>
+<header class="top wrap">
+<div class="brand"><img src="assets/img/luup-logo.png" alt="LUUP." width="1379" height="453"></div>
+<div class="langs" id="langs"><button type="button" class="lang-cur" id="langBtn" aria-expanded="false" aria-controls="langMenu" aria-label="PT – Idioma / Language"><span id="langCode">PT</span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="lang-menu" id="langMenu" hidden><li><button type="button" class="lb" data-lang="pt" lang="pt" aria-current="true">Português</button></li><li><button type="button" class="lb" data-lang="es" lang="es">Español</button></li><li><button type="button" class="lb" data-lang="en" lang="en">English</button></li></ul></div>
+</header>
+<main>
+<section class="hero wrap">
+<div class="hero-text">
+<h1 data-i18n="h1">Já estava na hora.</h1>
+<p class="sub" data-i18n="sub">Mapas interativos do recinto. Cartazes à medida. Alertas diretos. A LUUP. é a app de festivais que vos facilita a vida.</p>
+<a class="pill" href="mailto:festivals@luuppoint.com?subject=Vamos%20falar%3A%20o%20nosso%20festival&amp;body=Ol%C3%A1%2C%0D%0A%0D%0AGost%C3%A1vamos%20de%20ver%20a%20LUUP.%20no%20nosso%20festival.%0D%0A%0D%0AFestival%3A%0D%0ALocal%20e%20datas%3A%0D%0AP%C3%BAblico%20esperado%3A%0D%0A%0D%0ACumprimentos%2C%0D%0A" data-mail data-i18n="heroBtn">Mandem-⁠nos um email</a>
 </div>
-<div style="display: flex; align-items: center; gap: 8px">
-<button type="button" class="lb" data-lang="pt" aria-pressed="true" aria-label="Português">PT</button>
-<button type="button" class="lb" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+<div class="hero-media"><video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-poster.jpg" width="1080" height="1350" aria-label="Vídeo de apresentação da LUUP." data-i18n-aria-label="heroAlt"><source src="assets/video/hero.mp4" type="video/mp4"></video><button type="button" class="vctl" id="vctl" hidden aria-label="Pausar vídeo"><svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="i-play" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg></button></div>
+</section>
+<section class="paper">
+<div class="wrap"><h2 class="intro-h"><span class="old"><span data-i18n="whyH1a">Site?</span><svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 15 C 50 5, 100 21, 160 12 S 270 7, 330 14 S 390 13, 398 8" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></span> <span class="old"><span data-i18n="whyH1b">Instagram?</span><svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 11 C 60 19, 112 6, 172 14 S 282 18, 336 9 S 392 12, 398 15" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></span> <span class="old"><span data-i18n="whyH1c">Prints?</span><svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 9 C 42 18, 122 8, 182 15 S 292 8, 342 13 S 388 15, 398 11" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></span> <span data-i18n="whyH2">Basta uma app.</span></h2></div>
+<div class="qa wrap">
+<div class="qa-text">
+<h3 class="sign bl"><span class="t" data-i18n="q1">Onde é a casa de banho?</span><svg class="arr-d" viewBox="0 0 160 80" aria-hidden="true" focusable="false"><path d="M8 52 C 34 58, 58 54, 72 44 C 86 34, 80 12, 64 16 C 50 20, 58 46, 84 46 C 108 46, 128 42, 148 38 M126 18 C 134 26, 142 32, 150 38 C 140 44, 132 52, 124 62" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+<p class="sp"><strong data-i18n="r1a">É só escrever. O mapa mostra o caminho.</strong> <span data-i18n="r1b">Um mapa interativo, ilustrado só para o vosso recinto. Campismo, estacionamento, palcos, bares. Está tudo lá.</span></p>
+<svg class="arr-m" viewBox="0 0 80 160" aria-hidden="true" focusable="false"><g transform="translate(80 0) rotate(90)"><path d="M8 30 C 40 20, 66 54, 100 48 C 120 44, 136 40, 148 38 M126 18 C 134 26, 142 32, 150 38 C 140 44, 132 52, 124 62" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
 </div>
+<div class="ph"><div class="phone"><img src="assets/img/app-map.webp" alt="Mapa da app LUUP. de um festival: o recinto delimitado, com ícones de palcos, comida, casas de banho, apoio médico e multibanco" data-i18n-alt="r1alt" width="900" height="1955" decoding="async"></div></div>
+</div><div class="qa flip wrap">
+<div class="qa-text">
+<h3 class="sign br rev"><span class="t" data-i18n="q2">Quem toca a seguir?</span><svg class="arr-d" viewBox="0 0 160 80" aria-hidden="true" focusable="false"><path d="M8 30 C 40 20, 66 54, 100 48 C 120 44, 136 40, 148 38 M126 18 C 134 26, 142 32, 150 38 C 140 44, 132 52, 124 62" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+<p class="sp"><strong data-i18n="r2a">Um cartaz que vai direto ao assunto.</strong> <span data-i18n="r2b">Os fãs navegam por dia e palco, e podem montar o seu próprio cartaz para planear os dias.</span></p>
+<svg class="arr-m" viewBox="0 0 80 160" aria-hidden="true" focusable="false"><g transform="translate(80 0) rotate(90)"><path d="M8 30 C 40 20, 66 54, 100 48 C 120 44, 136 40, 148 38 M126 18 C 134 26, 142 32, 150 38 C 140 44, 132 52, 124 62" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
 </div>
+<div class="ph"><div class="phone"><img src="assets/img/app-lineup.webp" loading="lazy" alt="Alinhamento na app LUUP.: escolher o dia, filtrar por palco, guardar artistas favoritos e ver quem atua a seguir" data-i18n-alt="r2alt" width="900" height="1955" decoding="async"></div></div>
+</div><div class="qa wrap">
+<div class="qa-text">
+<h3 class="sign bl"><span class="t" data-i18n="q3">O horário mudou?</span><svg class="arr-d" viewBox="0 0 160 80" aria-hidden="true" focusable="false"><path d="M8 52 C 34 58, 58 54, 72 44 C 86 34, 80 12, 64 16 C 50 20, 58 46, 84 46 C 108 46, 128 42, 148 38 M126 18 C 134 26, 142 32, 150 38 C 140 44, 132 52, 124 62" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></h3>
+<p class="sp"><strong data-i18n="r3a">Vocês avisam primeiro.</strong> <span data-i18n="r3b">Mudanças de horário, avisos de mau tempo, alertas de emergência. Direto para o telemóvel. Sem pedir favores ao algoritmo.</span></p>
+<svg class="arr-m" viewBox="0 0 80 160" aria-hidden="true" focusable="false"><g transform="translate(80 0) rotate(90)"><path d="M8 30 C 40 20, 66 54, 100 48 C 120 44, 136 40, 148 38 M126 18 C 134 26, 142 32, 150 38 C 140 44, 132 52, 124 62" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
 </div>
-
-<div class="sec" style="min-height: clamp(560px, calc(100vh - 80px), 1100px); box-sizing: border-box; display: flex; align-items: center; padding-top: 28px; padding-bottom: 28px">
-<div style="width: 100%; max-width: 1360px; margin: 0 auto; display: flex; align-items: center; flex-wrap: wrap">
-<div style="flex: 1 1 380px; box-sizing: border-box; padding: 24px clamp(0px, calc((100vw - 760px) * 10), 56px) 24px 0">
-<h1 style="margin: 0 0 24px; font-size: clamp(38px, 4.8vw, 72px); line-height: 1.02; font-weight: 800; letter-spacing: -0.04em; text-wrap: balance" data-i18n="h1">O vosso festival no bolso do público.</h1>
-<p style="margin: 0 0 32px; max-width: 560px; font-size: 22px; line-height: 1.45; color: #b0b0b0; text-wrap: pretty"><span data-i18n="sub1">A LUUP. é a app que o põe lá.</span> <span style="color: #f9f9f7; font-weight: 600" data-i18n="sub2">Já está nas lojas, e a configuração é connosco.</span></p>
-<a href="#cta" style="display: inline-block; background: #bfff00; color: #070707; border-radius: 999px; padding: 16px 32px; font-size: 17px; font-weight: 600; text-decoration: none" data-i18n="heroBtn">Vamos falar</a>
+<div class="ph"><div class="phone"><img src="assets/img/app-news.webp" loading="lazy" alt="Feed da app LUUP. com publicações do festival: uma surpresa, transportes, um aviso meteorológico e uma alteração de horário" data-i18n-alt="r3alt" width="900" height="1955" decoding="async"></div></div>
 </div>
-<div style="flex: 1 1 380px; display: flex; align-items: center; justify-content: flex-start">
-<div style="flex: 0 1 auto; position: relative; box-sizing: border-box; overflow: hidden; width: min(100%, calc((100vh - 144px) * 0.8), 768px); max-height: 960px; margin: 0; aspect-ratio: 4 / 5; border-radius: 0; background: #070707; border: 1px solid #262626; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px">
-<video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-poster.jpg" width="1080" height="1350" aria-label="Vídeo de apresentação da LUUP." data-i18n-aria-label="heroAlt">
-<source src="assets/video/hero.mp4" type="video/mp4">
-</video>
-</div>
-</div>
-</div>
-</div>
-
-<div class="sec lt" style="padding-top: 96px; padding-bottom: 96px">
-<div style="max-width: 760px; margin: 0 auto">
-
-<div style="position: relative; box-sizing: border-box; display: flex; gap: 56px; align-items: center; flex-wrap: wrap; margin-bottom: 40px">
-<div style="flex: 1 1 320px">
-<h2 class="h2" data-i18n="r1h">O público vai dar com o bar à primeira.</h2>
-<p class="body" data-i18n="r1p">Desenhamos o vosso mapa e o público vê onde está.</p>
-</div>
-<div class="shot" style="background: #9c4dff"><div class="scr"><img src="assets/img/app-map.png" alt="Mapa ilustrado do festival com entradas, palcos, casas de banho, apoio médico e estacionamento" data-i18n-alt="r1alt" width="1080" height="2340" loading="lazy" decoding="async"></div></div>
-</div>
-
-<div style="position: relative; box-sizing: border-box; display: flex; flex-direction: row-reverse; gap: 56px; align-items: center; flex-wrap: wrap; margin-bottom: 40px">
-<div style="flex: 1 1 320px">
-<h2 class="h2" data-i18n="r2h">O público vai saber quem toca a seguir.</h2>
-<p class="body" data-i18n="r2p">O cartaz todo, horários incluídos, no bolso do público.</p>
-</div>
-<div class="shot" style="background: #bfff00"><div class="scr"><img src="assets/img/app-lineup.png" alt="Programa do dia com uma notificação de alteração de horário" data-i18n-alt="r2alt" width="1080" height="2340" loading="lazy" decoding="async"></div></div>
-</div>
-
-<div style="position: relative; box-sizing: border-box; display: flex; gap: 56px; align-items: center; flex-wrap: wrap">
-<div style="flex: 1 1 320px">
-<h2 class="h2" data-i18n="r3h">O público vai ficar a saber por vocês.</h2>
-<p class="body" data-i18n="r3p">Vem aí chuva? Avisem direto no telemóvel, sem pedir favores ao algoritmo.</p>
-</div>
-<div class="shot" style="background: #ff5a5f"><div class="scr"><img src="assets/img/app-news.png" alt="Separador Info com novidades do festival e perguntas frequentes" data-i18n-alt="r3alt" width="1080" height="2340" loading="lazy" decoding="async"></div></div>
+<div class="paper-end" aria-hidden="true"></div>
+</section>
+<section class="close" id="contact">
+<img class="walker" src="assets/img/moonwalk.svg" alt="" width="547" height="563" loading="lazy" decoding="async">
+<svg class="perch" viewBox="350.2 254.1 299.7 237.2" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M 513.15625 400.410156 C 512.761719 400.417969 512.363281 400.429688 511.96875 400.4375 C 509.964844 401.0625 508.273438 401.566406 506.671875 402.015625 C 504.277344 402.6875 501.269531 403.480469 498.09375 404.070312 C 498.058594 404.082031 498.023438 404.105469 497.988281 404.117188 C 496.4375 404.621094 494.878906 405 493.296875 405.273438 C 493.269531 405.339844 493.242188 405.40625 493.210938 405.472656 C 491.503906 405.804688 489.796875 406.160156 488.097656 406.535156 C 480.496094 403.652344 471.589844 396.492188 469.640625 388.269531 C 468.996094 387.125 468.445312 385.90625 467.941406 384.632812 C 467.710938 384.265625 467.476562 383.898438 467.261719 383.527344 L 466.648438 382.472656 L 466.917969 381.28125 C 466.96875 381.050781 466.988281 380.84375 466.972656 380.648438 L 466.777344 378.273438 C 458.113281 362.699219 463.964844 342.589844 468.25 331.949219 C 470.476562 326.414062 474.28125 318.367188 479.808594 311.34375 C 479.867188 311.164062 479.917969 310.980469 479.953125 310.78125 L 480.117188 309.882812 L 480.738281 309.21875 C 482.890625 306.910156 484.765625 304.761719 486.476562 302.648438 L 486.617188 302.476562 L 486.785156 302.320312 C 488.535156 300.703125 490.382812 299.105469 492.28125 297.578125 C 496.25 292.875 501.976562 289.214844 508.023438 287.511719 C 511.464844 286.039062 514.707031 285.273438 517.9375 285.179688 C 518.199219 285.171875 518.460938 285.167969 518.722656 285.167969 C 524.871094 285.167969 530.742188 287.25 536.167969 289.503906 C 558.242188 298.65625 584.191406 314.839844 582.476562 339.941406 C 582.460938 340.175781 582.4375 340.40625 582.414062 340.628906 C 584.253906 356.105469 573.011719 373.261719 560.902344 382.253906 C 554.398438 387.082031 547.035156 390.386719 539.910156 393.585938 L 538.15625 394.371094 C 533.347656 396.539062 528.171875 398.738281 522.472656 399.726562 C 519.304688 400.273438 516.179688 400.34375 513.15625 400.410156 M 641.003906 454.28125 C 641.050781 454.261719 641.097656 454.246094 641.140625 454.226562 C 641.171875 454.234375 641.199219 454.238281 641.226562 454.246094 C 641.644531 454.121094 642.0625 454.003906 642.480469 453.886719 C 644.203125 452.636719 646.101562 451.6875 648.007812 450.742188 C 648.359375 450.316406 648.691406 449.867188 648.980469 449.378906 C 648.984375 449.378906 648.984375 449.375 648.984375 449.371094 C 648.96875 448.347656 648.960938 447.320312 648.964844 446.289062 C 648.898438 446.1875 648.828125 446.089844 648.75 445.996094 L 648.75 445.8125 C 648.75 445.410156 648.832031 445.035156 648.972656 444.695312 C 648.976562 444.496094 648.976562 444.296875 648.976562 444.097656 C 648.917969 443.988281 648.855469 443.886719 648.78125 443.785156 C 649.789062 438.617188 649.800781 432.878906 649.8125 427.695312 C 649.816406 426.425781 649.820312 425.183594 649.835938 423.96875 C 649.742188 423.621094 649.65625 423.304688 649.566406 422.984375 C 649.914062 410.097656 649.820312 397.207031 649.707031 384.316406 C 649.683594 381.683594 646.980469 380.777344 645.144531 381.605469 C 644.941406 381.683594 644.746094 381.792969 644.550781 381.921875 C 644.152344 381.863281 643.75 381.898438 643.355469 382.046875 C 643.269531 382.078125 643.1875 382.117188 643.101562 382.152344 C 642.882812 382.410156 642.605469 382.644531 642.265625 382.847656 C 639.800781 384.296875 638.378906 386.890625 636.195312 388.722656 C 633.328125 393.878906 630.21875 398.914062 627.980469 404.382812 C 625.207031 411.15625 624.128906 418.40625 622.339844 425.46875 C 622.304688 426.488281 622.253906 427.507812 622.15625 428.523438 C 622.132812 428.78125 622.082031 429.019531 622.011719 429.242188 C 622.097656 429.875 622.023438 430.53125 621.773438 431.113281 C 621.855469 431.554688 621.894531 431.996094 621.867188 432.445312 C 612.78125 435.175781 603.359375 436.746094 593.910156 437.523438 C 582.175781 438.488281 570.667969 438.0625 559.0625 436.078125 C 547.296875 434.066406 535.679688 431.183594 523.699219 430.769531 C 522.730469 430.734375 521.996094 430.34375 521.496094 429.769531 C 524.261719 429.085938 527.085938 428.578125 529.867188 427.992188 C 534.695312 426.976562 540.257812 425.8125 544.253906 422.6875 C 551.320312 420.636719 557.460938 415.765625 564.351562 413.003906 C 564.386719 412.976562 564.417969 412.949219 564.453125 412.921875 C 564.457031 412.914062 564.460938 412.914062 564.464844 412.910156 C 564.746094 412.503906 565.042969 412.109375 565.378906 411.753906 C 567.238281 409.753906 569.320312 408.160156 571.34375 406.617188 C 573.125 405.253906 574.808594 403.96875 576.269531 402.464844 C 578.636719 400.03125 580.710938 397.132812 582.722656 394.324219 C 583.367188 393.425781 584.011719 392.527344 584.667969 391.632812 L 585.644531 390.316406 C 587.253906 388.148438 588.914062 385.90625 590.34375 383.636719 C 593.800781 376.410156 595.929688 367.894531 596.851562 357.601562 C 599.042969 333.109375 597.4375 312.601562 592.078125 296.648438 C 590.320312 291.417969 587.933594 286.472656 584.976562 281.953125 C 577.011719 273.546875 566.054688 263.160156 551.804688 257.109375 C 551.535156 256.992188 551.269531 256.867188 551 256.722656 C 545.179688 254.957031 539.308594 254.058594 533.550781 254.058594 C 533.324219 254.058594 533.101562 254.0625 532.875 254.066406 C 527.511719 254.128906 521.515625 254.527344 517.707031 256.984375 L 517.1875 257.316406 L 516.582031 257.429688 C 486.347656 263.03125 461.652344 283.847656 450.796875 311.425781 C 440.734375 327.410156 438.273438 346.878906 438.097656 365.691406 C 437.988281 376.957031 437.929688 388.617188 441.382812 399.464844 C 442.957031 404.40625 445.148438 409.105469 447.878906 413.472656 L 448.382812 415.300781 L 445.320312 416.097656 C 441.171875 417.179688 436.789062 418.128906 432.292969 418.917969 L 430.988281 419.140625 L 429.675781 419.304688 L 429.664062 419.265625 C 429.136719 419.328125 428.589844 419.378906 428.003906 419.421875 C 423.421875 420.203125 418.742188 420.675781 414.09375 420.832031 C 403.996094 422.207031 393.753906 422.960938 383.613281 423.066406 L 370.414062 422.871094 C 366.992188 422.730469 363.546875 422.523438 360.171875 422.246094 C 360.109375 422.242188 360.050781 422.238281 359.992188 422.238281 C 359.492188 422.238281 359.03125 422.417969 358.585938 422.78125 L 358.261719 423.039062 L 357.886719 423.210938 C 357.414062 423.417969 356.75 423.855469 356.441406 425.199219 C 354.304688 434.535156 352.597656 444.136719 351.371094 453.726562 C 351.277344 454.464844 351.175781 455.210938 351.074219 455.960938 L 351.058594 456.070312 C 350.570312 459.691406 350.0625 463.4375 350.183594 466.929688 C 350.234375 468.449219 350.585938 470.042969 350.953125 471.539062 L 351.0625 471.988281 L 351.039062 472.449219 C 350.777344 477.308594 350.632812 482.601562 350.585938 489.070312 C 350.953125 489.578125 351.296875 490.019531 351.644531 490.4375 C 351.96875 490.828125 352.785156 491.21875 353.878906 491.21875 C 354.820312 491.21875 355.671875 490.921875 356.046875 490.464844 C 356.5 489.90625 356.929688 489.34375 357.394531 488.726562 L 358.226562 487.632812 L 358.734375 487.324219 C 362.292969 485.179688 364.273438 481.222656 365.886719 477.265625 C 367.554688 473.164062 368.96875 469.421875 370.214844 465.785156 C 371.429688 462.496094 372.429688 459.191406 373.183594 455.964844 L 373.644531 454.003906 L 375.625 453.617188 C 376.019531 453.539062 376.414062 453.472656 376.808594 453.40625 L 377.628906 453.273438 L 378.164062 453.371094 C 378.390625 453.410156 378.632812 453.433594 378.867188 453.433594 L 379 453.433594 C 392.617188 453.121094 405.902344 452.371094 419.667969 451.136719 L 419.78125 451.132812 C 437.972656 450.433594 457.398438 449.136719 476.195312 444.4375 C 476.488281 444.085938 476.898438 443.804688 477.425781 443.621094 C 479.179688 444.796875 480.96875 445.917969 482.804688 446.976562 C 483.242188 447.230469 483.683594 447.464844 484.125 447.710938 C 484.34375 447.902344 484.613281 448.078125 484.9375 448.222656 C 485.097656 448.292969 485.257812 448.355469 485.417969 448.429688 C 486.734375 449.128906 488.066406 449.785156 489.410156 450.421875 C 491.707031 451.09375 494.035156 451.675781 496.320312 452.300781 C 503.386719 454.238281 510.351562 456.507812 517.480469 458.226562 C 530.957031 461.472656 545.121094 463.578125 558.9375 464.695312 C 572.867188 465.816406 587.097656 464.71875 600.964844 463.175781 C 613.742188 461.757812 626.578125 459.347656 638.746094 455.09375 C 638.878906 455.027344 639.015625 454.964844 639.164062 454.914062 C 639.453125 454.8125 639.742188 454.722656 640.035156 454.628906 C 640.355469 454.511719 640.683594 454.398438 641.003906 454.28125 "/><path d="M 523.734375 338.441406 L 523.867188 338.523438 C 525.460938 339.523438 527.410156 340.164062 530 340.539062 L 530.222656 340.570312 L 530.429688 340.667969 C 530.761719 340.820312 531.042969 340.925781 531.3125 341 L 531.367188 341.011719 L 531.421875 341.03125 C 532.390625 341.371094 533.519531 341.558594 534.59375 341.558594 C 534.773438 341.558594 534.949219 341.554688 535.125 341.542969 L 535.347656 341.53125 L 535.5625 341.582031 C 538.1875 342.175781 541.359375 342.476562 545.601562 342.527344 C 547.917969 342.640625 550.449219 342.695312 553.335938 342.695312 C 556.277344 342.695312 559.1875 342.640625 562.273438 342.585938 L 563.5 342.5625 C 564.359375 342.546875 565.21875 342.28125 566.011719 341.796875 C 566.511719 338.988281 565.492188 335.65625 563.105469 332.339844 L 563.03125 332.230469 L 562.96875 332.113281 C 561.714844 329.535156 560.285156 327.695312 558.480469 326.320312 C 556.738281 324.996094 554.695312 324.148438 551.992188 323.640625 C 550.160156 323.230469 548.332031 323.003906 546.554688 322.964844 L 546.492188 322.964844 L 546.425781 322.957031 C 545.652344 322.878906 544.941406 322.820312 544.265625 322.785156 C 543.640625 322.878906 543.015625 322.984375 542.390625 323.097656 L 542.296875 323.117188 L 542.203125 323.121094 C 540.042969 323.257812 537.714844 323.578125 535.285156 324.070312 L 535.226562 324.082031 L 535.167969 324.089844 C 531.746094 324.515625 528.488281 325.3125 525.484375 326.464844 C 525.097656 326.609375 524.714844 326.800781 524.335938 327.03125 L 524.082031 327.1875 L 523.789062 327.238281 C 522.566406 327.453125 521.601562 328.011719 520.917969 328.90625 L 520.832031 329.015625 L 520.734375 329.109375 C 519.820312 329.949219 519.257812 331.25 519.199219 332.671875 L 519.191406 332.859375 L 519.136719 333.042969 C 518.796875 334.214844 518.65625 336.371094 521.542969 337.582031 C 522.246094 337.878906 522.96875 338.152344 523.585938 338.386719 Z M 523.734375 338.441406 "/></g></svg>
+<div class="wrap">
+<h2 class="cta-h" data-i18n="ctaH">Querem isto no vosso festival?</h2>
+<ol class="steps-c">
+<li><b aria-hidden="true">1</b><span data-i18n="s1">Vocês mostram-⁠nos o festival.</span><svg class="arr" viewBox="0 0 160 80" aria-hidden="true" focusable="false"><path d="M8 30 C 40 20, 66 54, 100 48 C 120 44, 136 40, 148 38 M126 18 C 134 26, 142 32, 150 38 C 140 44, 132 52, 124 62" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+<li><b aria-hidden="true">2</b><span data-i18n="s2">Nós construímos. Nós gerimos.</span><svg class="arr" viewBox="0 0 160 80" aria-hidden="true" focusable="false"><path d="M8 30 C 40 20, 66 54, 100 48 C 120 44, 136 40, 148 38 M126 18 C 134 26, 142 32, 150 38 C 140 44, 132 52, 124 62" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+<li><b aria-hidden="true">3</b><span data-i18n="s3">O público recebe-⁠a grátis.</span></li>
+</ol>
+<div class="cta-row">
+<div class="cta-act"><a class="pill big" href="mailto:festivals@luuppoint.com?subject=Vamos%20falar%3A%20o%20nosso%20festival&amp;body=Ol%C3%A1%2C%0D%0A%0D%0AGost%C3%A1vamos%20de%20ver%20a%20LUUP.%20no%20nosso%20festival.%0D%0A%0D%0AFestival%3A%0D%0ALocal%20e%20datas%3A%0D%0AP%C3%BAblico%20esperado%3A%0D%0A%0D%0ACumprimentos%2C%0D%0A" data-mail data-i18n="ctaBtn">Mandem-⁠nos um email</a><a class="addr big" href="mailto:festivals@luuppoint.com">festivals@luuppoint.com</a></div>
 </div>
 
-</div>
-</div>
-
-<div class="sec" style="padding-top: 120px; padding-bottom: 120px; text-align: center">
-<div style="max-width: 1000px; margin: 0 auto">
-<h2 class="h2" style="margin-bottom: 56px; font-size: clamp(32px, 4.4vw, 56px)" data-i18n="howH">Como é que funciona?</h2>
-<div style="display: flex; gap: 56px 32px; flex-wrap: wrap; justify-content: center">
-<div class="step2"><span class="dot">1</span><p data-i18n="s1">Vocês mostram-⁠nos o festival.</p></div>
-<div class="step2"><span class="dot">2</span><p data-i18n="s2">Nós configuramos tudo na app.</p></div>
-<div class="step2"><span class="dot">3</span><p data-i18n="s3">O público instala-⁠a grátis, claro.</p></div>
-</div>
+<div class="founders">
+<img src="assets/img/founders.jpg" alt="Os dois fundadores da LUUP." data-i18n-alt="photoAlt" width="800" height="800" loading="lazy" decoding="async">
+<div>
+<h3 data-i18n="aboutH">Geeks de tecnologia. Fãs de festivais.</h3>
+<p><span data-i18n="aboutText">Conhecemo-⁠nos em Engenharia e partilhamos a paixão pelos festivais. Adoramos ir na onda, depois a onda deixa-⁠nos perdidos, e voltar do bar ou da casa de banho torna-⁠se uma missão de busca. Acreditamos que não somos os únicos, por isso decidimos criar uma app para melhorar a experiência dos festivais. Isto é a LUUP.</span> <strong data-i18n="aboutTag">Perder-se é opcional.</strong></p>
 </div>
 </div>
 
-<div class="sec lt2" style="padding-top: 112px; padding-bottom: 112px">
-<div style="max-width: 968px; margin: 0 auto; display: flex; gap: 48px 72px; align-items: center; flex-wrap: wrap">
-<div style="flex: 1 1 420px">
-<h2 class="h2" style="margin: 0; font-size: clamp(26px, 2.7vw, 38px)"><span style="display: block" data-i18n="whyH1">Redes sociais? PDFs?</span><span style="display: block" data-i18n="whyH2">Um só sítio chega.</span></h2>
+<footer class="foot">
+<div class="foot-row">
+<div class="brand"><img src="assets/img/luup-logo.png" alt="LUUP." width="1379" height="453"></div>
+<div class="fcol"><div class="att" data-i18n="mailH">Parcerias para festivais</div><a class="addr" href="mailto:festivals@luuppoint.com">festivals@luuppoint.com</a></div>
+<div class="fcol"><div class="att" data-i18n="folH">Sigam-⁠nos</div><div class="foot-btns"><a class="ic" href="https://www.instagram.com/luuppoint/" target="_blank" rel="noopener" aria-label="LUUP. no Instagram" data-i18n-aria-label="aIg"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a><a class="ic" href="https://www.tiktok.com/@luuppoint" target="_blank" rel="noopener" aria-label="LUUP. no TikTok" data-i18n-aria-label="aTt"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.5 2 4 4.5 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+<div class="fcol"><div class="att" data-i18n="attH">Descarreguem a app. É grátis.</div><div class="foot-btns"><a class="pill2" href="https://apps.apple.com/pt/app/luup/id6762617128?l=en-GB" target="_blank" rel="noopener" aria-label="Descarregar na App Store" data-i18n-aria-label="aApple"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.9zM14.1 5.8c.6-.8 1.1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3z"/></svg>App Store</a><a class="pill2" href="https://play.google.com/store/apps/details?id=com.luuppoint.app" target="_blank" rel="noopener" aria-label="Descarregar no Google Play" data-i18n-aria-label="aGoogle"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#32bbff" d="M4 2L13 12 4 22z"/><path fill="#00e676" d="M4 2L17.4 9.4 13 12z"/><path fill="#ffd500" d="M17.4 9.4L21 12 17.4 14.6 13 12z"/><path fill="#ff3a44" d="M4 22L13 12 17.4 14.6z"/></svg>Google Play</a></div></div>
 </div>
-<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px">
-<div class="msg"><span class="av" style="background: #9c4dff" aria-hidden="true"></span><p data-i18n="q1m">A que horas toca o cabeça de cartaz?</p></div>
-<div class="msg"><span class="av" style="background: #ff5a5f" aria-hidden="true"></span><p data-i18n="q2m">O mapa é um PDF. Não abre.</p></div>
-<div class="msg"><span class="av" style="background: #070707" aria-hidden="true"></span><p data-i18n="q3m">Onde ficam as casas de banho?</p></div>
-<div class="msg"><span class="av" style="background: #9c4dff" aria-hidden="true"></span><p data-i18n="q4m">Vi num story que o horário mudou. É verdade?</p></div>
-<div class="msg"><span class="av" style="background: #ff5a5f" aria-hidden="true"></span><p data-i18n="q5m">Onde é que se deixa o carro?</p></div>
-<div class="msg me"><p data-i18n="qa">Está tudo na app.</p></div>
+<div class="legal"><div>© 2026 LUUP.</div><div class="legal-l"><a href="https://legal.luuppoint.com/privacy-policy.html" target="_blank" rel="noopener" data-i18n="privacy">Política de privacidade</a><a href="https://legal.luuppoint.com/terms.html" target="_blank" rel="noopener" data-i18n="terms">Termos de utilização</a></div></div>
+</footer>
 </div>
-</div>
-</div>
-
-<div class="sec" style="padding-top: 48px; padding-bottom: 72px">
-<div style="max-width: 900px; margin: 0 auto; background: #151515; padding: 40px; display: flex; gap: 32px; align-items: center; flex-wrap: wrap">
-<img class="founders" src="assets/img/founders.jpg" alt="Os dois fundadores da LUUP." data-i18n-alt="photoAlt" width="120" height="120" loading="lazy" decoding="async">
-<div style="flex: 1 1 300px">
-<h3 style="margin: 0 0 14px; font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance" data-i18n="aboutH">Geeks de tecnologia. Fãs de festivais.</h3>
-<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #d0d0d0" data-i18n="aboutText">Conhecemo-nos em Engenharia, ficámos amigos e adoramos festivais. Gostamos de aproveitar o momento e ir na onda; encontrar o caminho de volta, nem tanto. Por isso fizemos uma navegação a sério, e mostramo-la com todo o gosto.</p>
-</div>
-</div>
-</div>
-
-<div id="cta" style="margin: 0; padding: clamp(56px, 8vw, 104px) 24px; background: #bfff00; color: #070707; text-align: center">
-<h2 style="margin: 0 auto 20px; max-width: 920px; font-size: clamp(34px, 5.2vw, 68px); line-height: 1.02; font-weight: 800; letter-spacing: -0.04em; text-wrap: balance" data-i18n="ctaH">Planeiam o próximo verão? Tratamos disso.</h2>
-<p style="margin: 0 0 36px; font-size: 21px" data-i18n="ctaP">Mostrem-nos o festival agora, não em plena montagem.</p>
-<a href="mailto:festivals@luuppoint.com" style="display: inline-block; background: #070707; color: #f9f9f7; border-radius: 999px; padding: 16px 40px; font-size: 18px; font-weight: 600; text-decoration: none" data-i18n="ctaBtn">Vamos falar</a>
-<p style="margin: 20px 0 0; font-size: 16px"><a class="mail" href="mailto:festivals@luuppoint.com">festivals@luuppoint.com</a></p>
-</div>
-
-<div class="sec" style="padding-top: 64px; padding-bottom: 24px">
-<div style="max-width: 1360px; margin: 0 auto">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 32px 48px; flex-wrap: wrap">
-<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
-<img src="assets/img/luup-logo.png" alt="LUUP." style="display: block; height: 40px; width: auto">
-<div class="slogan" style="font-size: 13px; line-height: 1.2; letter-spacing: 0.02em; color: #f9f9f7">Feeling lost is optional.</div>
-</div>
-<div style="display: flex; align-items: center; gap: 20px 40px; flex-wrap: wrap">
-<div style="display: flex; gap: 12px; flex-wrap: wrap">
-<a class="pill2" href="https://apps.apple.com/pt/app/luup/id6762617128?l=en-GB" target="_blank" rel="noopener" aria-label="Descarregar na App Store" data-i18n-aria-label="aApple"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.9zM14.1 5.8c.6-.8 1.1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3z"/></svg>App Store</a>
-<a class="pill2" href="https://play.google.com/store/apps/details?id=com.luuppoint.app" target="_blank" rel="noopener" aria-label="Descarregar no Google Play" data-i18n-aria-label="aGoogle"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#32bbff" d="M4 2L13 12 4 22z"/><path fill="#00e676" d="M4 2L17.4 9.4 13 12z"/><path fill="#ffd500" d="M17.4 9.4L21 12 17.4 14.6 13 12z"/><path fill="#ff3a44" d="M4 22L13 12 17.4 14.6z"/></svg>Google Play</a>
-</div>
-<div style="display: flex; gap: 12px">
-<a class="ic" href="https://www.instagram.com/luuppoint/" target="_blank" rel="noopener" aria-label="LUUP. no Instagram" data-i18n-aria-label="aIg"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a>
-<a class="ic" href="https://www.tiktok.com/@luuppoint" target="_blank" rel="noopener" aria-label="LUUP. no TikTok" data-i18n-aria-label="aTt"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.5 2 4 4.5 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-</div>
-</div>
-</div>
-<div style="margin-top: 48px; padding-top: 16px; border-top: 1px solid #1f1f1f; display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; align-items: center; font-size: 14px; color: #8a8a8a">
-<div>© 2026 LUUP.</div>
-<div style="display: flex; gap: 24px; flex-wrap: wrap">
-<a class="fl2" href="https://legal.luuppoint.com/privacy-policy.html" target="_blank" rel="noopener" data-i18n="privacy">Política de privacidade</a>
-<a class="fl2" href="https://legal.luuppoint.com/terms.html" target="_blank" rel="noopener" data-i18n="terms">Termos de utilização</a>
-</div>
-</div>
-</div>
-</div>
-</div>
+</section>
+</main>
 <script>
 (function () {
-  var T = {"pt": {"aApple": "Descarregar na App Store", "aGoogle": "Descarregar no Google Play", "aIg": "LUUP. no Instagram", "aTt": "LUUP. no TikTok", "aboutH": "Geeks de tecnologia. Fãs de festivais.", "aboutText": "Conhecemo-nos em Engenharia, ficámos amigos e adoramos festivais. Gostamos de aproveitar o momento e ir na onda; encontrar o caminho de volta, nem tanto. Por isso fizemos uma navegação a sério, e mostramo-la com todo o gosto.", "ctaBtn": "Vamos falar", "ctaH": "Planeiam o próximo verão? Tratamos disso.", "ctaP": "Mostrem-nos o festival agora, não em plena montagem.", "h1": "O vosso festival no bolso do público.", "heroAlt": "Vídeo de apresentação da LUUP.", "heroBtn": "Vamos falar", "howH": "Como é que funciona?", "photoAlt": "Os dois fundadores da LUUP.", "privacy": "Política de privacidade", "q1m": "A que horas toca o cabeça de cartaz?", "q2m": "O mapa é um PDF. Não abre.", "q3m": "Onde ficam as casas de banho?", "q4m": "Vi num story que o horário mudou. É verdade?", "q5m": "Onde é que se deixa o carro?", "qa": "Está tudo na app.", "r1alt": "Mapa ilustrado do festival com entradas, palcos, casas de banho, apoio médico e estacionamento", "r1h": "O público vai dar com o bar à primeira.", "r1p": "Desenhamos o vosso mapa e o público vê onde está.", "r2alt": "Programa do dia com uma notificação de alteração de horário", "r2h": "O público vai saber quem toca a seguir.", "r2p": "O cartaz todo, horários incluídos, no bolso do público.", "r3alt": "Separador Info com novidades do festival e perguntas frequentes", "r3h": "O público vai ficar a saber por vocês.", "r3p": "Vem aí chuva? Avisem direto no telemóvel, sem pedir favores ao algoritmo.", "s1": "Vocês mostram-⁠nos o festival.", "s2": "Nós configuramos tudo na app.", "s3": "O público instala-⁠a grátis, claro.", "sub1": "A LUUP. é a app que o põe lá.", "sub2": "Já está nas lojas, e a configuração é connosco.", "terms": "Termos de utilização", "whyH1": "Redes sociais? PDFs?", "whyH2": "Um só sítio chega."}, "en": {"aApple": "Download on the App Store", "aGoogle": "Get it on Google Play", "aIg": "LUUP. on Instagram", "aTt": "LUUP. on TikTok", "aboutH": "Tech geeks. Festival lovers.", "aboutText": "We met at engineering school, became friends and both love festivals. We enjoy the moment and go with the flow; finding the way back, less so. So we made ourselves a proper navigation tool, and we're happy to show you.", "ctaBtn": "Let's talk", "ctaH": "Planning next summer? Let's get you sorted.", "ctaP": "Show us your festival now, not while the stages go up.", "h1": "Your festival, in your crowd's pockets.", "heroAlt": "LUUP. intro video", "heroBtn": "Let's talk", "howH": "How does it work?", "photoAlt": "The two LUUP. founders", "privacy": "Privacy policy", "q1m": "What time does the headliner play?", "q2m": "The map is a PDF. It won't open.", "q3m": "Where are the toilets?", "q4m": "Saw on a story the schedule changed. Is that true?", "q5m": "Where do I park?", "qa": "It's all in the app.", "r1alt": "Illustrated festival map with entrances, stages, toilets, first aid and parking", "r1h": "Your crowd will find the bar first time.", "r1p": "We draw your map, and they see where they are.", "r2alt": "Today's schedule with a notification about a time change", "r2h": "Your crowd will know who's on next.", "r2p": "The whole line-up, set times and all, in their pocket.", "r3alt": "Info tab with festival news and frequently asked questions", "r3h": "Your crowd will hear the news from you.", "r3p": "Weather turning? Put it straight on their phones. No algorithm to beg.", "s1": "You show us your festival.", "s2": "We'll set it all up in the app.", "s3": "Your crowd gets it free, of course.", "sub1": "LUUP. is the app that puts it there.", "sub2": "Already live, and we'll handle the setup.", "terms": "Terms of use", "whyH1": "Socials? PDFs?", "whyH2": "One place is enough."}};
-  var M = {"pt": {"title": "LUUP. para organizadores de festivais", "desc": "A LUUP. é a app que põe o mapa, o cartaz e as novidades do vosso festival no bolso do público. A configuração é connosco."}, "en": {"title": "LUUP. for festival organisers", "desc": "LUUP. is the app that puts your festival's map, line-up and news in your crowd's pockets. We handle the setup."}};
+  var T = {"pt": {"aApple": "Descarregar na App Store", "aGoogle": "Descarregar no Google Play", "aIg": "LUUP. no Instagram", "aTt": "LUUP. no TikTok", "aboutH": "Geeks de tecnologia. Fãs de festivais.", "aboutText": "Conhecemo-⁠nos em Engenharia e partilhamos a paixão pelos festivais. Adoramos ir na onda, depois a onda deixa-⁠nos perdidos, e voltar do bar ou da casa de banho torna-⁠se uma missão de busca. Acreditamos que não somos os únicos, por isso decidimos criar uma app para melhorar a experiência dos festivais. Isto é a LUUP.", "attH": "Descarreguem a app. É grátis.", "ctaBtn": "Mandem-⁠nos um email", "ctaH": "Querem isto no vosso festival?", "h1": "Já estava na hora.", "heroAlt": "Vídeo de apresentação da LUUP.", "heroBtn": "Mandem-⁠nos um email", "photoAlt": "Os dois fundadores da LUUP.", "privacy": "Política de privacidade", "r1alt": "Mapa da app LUUP. de um festival: o recinto delimitado, com ícones de palcos, comida, casas de banho, apoio médico e multibanco", "r2alt": "Alinhamento na app LUUP.: escolher o dia, filtrar por palco, guardar artistas favoritos e ver quem atua a seguir", "r3alt": "Feed da app LUUP. com publicações do festival: uma surpresa, transportes, um aviso meteorológico e uma alteração de horário", "s1": "Vocês mostram-⁠nos o festival.", "s2": "Nós construímos. Nós gerimos.", "s3": "O público recebe-⁠a grátis.", "terms": "Termos de utilização", "whyH2": "Basta uma app.", "whyH1a": "Site?", "whyH1b": "Instagram?", "q1": "Onde é a casa de banho?", "q2": "Quem toca a seguir?", "q3": "O horário mudou?", "r1a": "É só escrever. O mapa mostra o caminho.", "r1b": "Um mapa interativo, ilustrado só para o vosso recinto. Campismo, estacionamento, palcos, bares. Está tudo lá.", "r2a": "Um cartaz que vai direto ao assunto.", "r2b": "Os fãs navegam por dia e palco, e podem montar o seu próprio cartaz para planear os dias.", "r3a": "Vocês avisam primeiro.", "r3b": "Mudanças de horário, avisos de mau tempo, alertas de emergência. Direto para o telemóvel. Sem pedir favores ao algoritmo.", "whyH1c": "Prints?", "mailH": "Parcerias para festivais", "folH": "Sigam-⁠nos", "vPause": "Pausar vídeo", "vPlay": "Reproduzir vídeo", "mailSubj": "Vamos falar: o nosso festival", "mailBody": "Olá,\r\n\r\nGostávamos de ver a LUUP. no nosso festival.\r\n\r\nFestival:\r\nLocal e datas:\r\nPúblico esperado:\r\n\r\nCumprimentos,\r\n", "aboutTag": "Perder-se é opcional.", "sub": "Mapas interativos do recinto. Cartazes à medida. Alertas diretos. A LUUP. é a app de festivais que vos facilita a vida."}, "en": {"aApple": "Download on the App Store", "aGoogle": "Get it on Google Play", "aIg": "LUUP. on Instagram", "aTt": "LUUP. on TikTok", "aboutH": "Tech geeks. Festival lovers.", "aboutText": "We met at engineering school and share a passion for festivals. We love going with the flow, then the flow gets us lost, and getting back from the bar or the toilet becomes a search mission. We believe we're not alone in this, so we decided to build an app to improve the festival experience. That's LUUP.", "attH": "Get the app. Free to download.", "ctaBtn": "Email us", "ctaH": "Want this at your festival?", "h1": "It was about time.", "heroAlt": "LUUP. intro video", "heroBtn": "Email us", "photoAlt": "The two LUUP. founders", "privacy": "Privacy policy", "r1alt": "LUUP. app map of a festival: the venue outlined, with pins for stages, food, toilets, first aid and an ATM", "r2alt": "LUUP. app line-up: pick a day, filter by stage, favourite acts and see who is up next", "r3alt": "LUUP. app feed with festival posts: a surprise tonight, transport info, a weather warning and a schedule change", "s1": "You show us your festival.", "s2": "We build it. We run it.", "s3": "Your crowd gets it free.", "terms": "Terms of use", "whyH2": "One app is enough.", "whyH1a": "Website?", "whyH1b": "Instagram?", "q1": "Where's the toilet?", "q2": "Who's on next?", "q3": "Did the schedule change?", "r1a": "Just type it. The map shows you.", "r1b": "An interactive map, illustrated just for your venue. Camping, parking, stages, bars. It's all there.", "r2a": "A line-up that gets to the point.", "r2b": "Fans browse by day and stage, and can build a personal line-up to plan their days.", "r3a": "You tell them first.", "r3b": "Schedule changes, weather warnings, emergency alerts. Straight to their phones. No algorithm to beg.", "whyH1c": "Screenshots?", "mailH": "Festival partnerships", "folH": "Follow us", "vPause": "Pause video", "vPlay": "Play video", "mailSubj": "Let's talk: our festival", "mailBody": "Hi,\r\n\r\nWe'd like to see LUUP. at our festival.\r\n\r\nFestival:\r\nPlace and dates:\r\nExpected audience:\r\n\r\nThanks,\r\n", "aboutTag": "Feeling lost is optional.", "sub": "Interactive venue maps. Personal line-ups. Direct alerts. LUUP. is the festival app that makes your life easy."}, "es": {"h1": "Ya era hora.", "heroBtn": "Escribidnos un correo", "heroAlt": "Vídeo de presentación de LUUP.", "whyH1a": "¿Web?", "whyH1b": "¿Instagram?", "whyH1c": "¿Pantallazos?", "whyH2": "Con una app basta.", "q1": "¿Dónde están los aseos?", "r1a": "Escríbelo. El mapa te lo muestra.", "r1b": "Un mapa interactivo, ilustrado solo para vuestro recinto. Camping, aparcamiento, escenarios, bares. Está todo ahí.", "r1alt": "Mapa de la app LUUP. de un festival: el recinto delimitado, con iconos de escenarios, comida, baños, primeros auxilios y cajero automático", "q2": "¿Quién toca después?", "r2a": "Un cartel que va al grano.", "r2b": "Los fans navegan por día y escenario, y pueden montar su propio cartel para planificar sus días.", "r2alt": "Cartel en la app LUUP.: elegir el día, filtrar por escenario, marcar artistas favoritos y ver quién toca después", "q3": "¿Ha cambiado el horario?", "r3a": "Vosotros avisáis primero.", "r3b": "Cambios de horario, avisos de mal tiempo, alertas de emergencia. Directo al móvil. Sin pedirle favores al algoritmo.", "r3alt": "Feed de la app LUUP. con publicaciones del festival: una sorpresa esta noche, información de transporte, un aviso meteorológico y un cambio de horario", "s1": "Nos enseñáis vuestro festival.", "s2": "La construimos. La gestionamos.", "s3": "Vuestro público la tiene gratis.", "ctaH": "¿Queréis esto en vuestro festival?", "ctaBtn": "Escribidnos un correo", "photoAlt": "Los dos fundadores de LUUP.", "aboutH": "Frikis de la tecnología. Fans de los festivales.", "aboutText": "Nos conocimos en la escuela de ingeniería y compartimos la pasión por los festivales. Nos encanta dejarnos llevar, luego nos perdemos, y volver del bar o de los aseos se convierte en una misión de búsqueda. Creemos que no somos los únicos, así que decidimos crear una app para mejorar la experiencia de los festivales. Eso es LUUP.", "mailH": "Alianzas para festivales", "folH": "Seguidnos", "aIg": "LUUP. en Instagram", "aTt": "LUUP. en TikTok", "attH": "Descargad la app. Es gratis.", "aApple": "Descargar en la App Store", "aGoogle": "Disponible en Google Play", "privacy": "Política de privacidad", "terms": "Condiciones de uso", "vPause": "Pausar vídeo", "vPlay": "Reproducir vídeo", "mailSubj": "Hablemos: nuestro festival", "mailBody": "Hola,\r\n\r\nNos gustaría ver LUUP. en nuestro festival.\r\n\r\nFestival:\r\nLugar y fechas:\r\nPúblico esperado:\r\n\r\nUn saludo,\r\n", "aboutTag": "Perderse es opcional.", "sub": "Mapas interactivos del recinto. Carteles a medida. Alertas directas. LUUP. es la app de festivales que os facilita la vida."}};
+  var M = {"pt": {"title": "LUUP. – uma app para festivais, montada e gerida por nós", "desc": "A LUUP. é uma app que reúne o mapa ilustrado, o cartaz, as novidades e os amigos do vosso festival num só sítio. Grátis para o público. Nós montamos e gerimos tudo."}, "en": {"title": "LUUP. – a festival app, set up and run for you", "desc": "LUUP. is an app that puts your festival's illustrated map, line-up, news and friends in one place. Free for your crowd. We set it up and run it."}, "es": {"title": "LUUP. – una app para festivales, montada y gestionada por nosotros", "desc": "LUUP. es una app que reúne el mapa ilustrado, el cartel, las novedades y los amigos de vuestro festival en un solo sitio. Gratis para vuestro público. Nosotros la montamos y la gestionamos."}};
   var lang = null;
   try { lang = window.localStorage.getItem('luup-lang'); } catch (e) {}
-  if (lang !== 'pt' && lang !== 'en') {
+  if (lang !== 'pt' && lang !== 'es' && lang !== 'en') {
     try {
       var l = ((navigator.languages && navigator.languages[0]) || navigator.language || 'pt').toLowerCase();
-      lang = l.indexOf('pt') === 0 ? 'pt' : 'en';
+      lang = l.indexOf('pt') === 0 ? 'pt' : (l.indexOf('es') === 0 ? 'es' : 'en');
     } catch (e) { lang = 'pt'; }
   }
+  var curLang = lang;
+  var langBox = document.getElementById('langs'), langBtn = document.getElementById('langBtn'), langMenu = document.getElementById('langMenu'), langCode = document.getElementById('langCode');
   function setMeta(sel, v) { var el = document.querySelector(sel); if (el) el.setAttribute('content', v); }
   function apply(lang, save) {
     var d = T[lang], i, els;
+    curLang = lang;
     els = document.querySelectorAll('[data-i18n]');
     for (i = 0; i < els.length; i++) { var k = els[i].getAttribute('data-i18n'); if (d[k] != null) els[i].textContent = d[k]; }
     els = document.querySelectorAll('[data-i18n-aria-label]');
     for (i = 0; i < els.length; i++) { var k2 = els[i].getAttribute('data-i18n-aria-label'); if (d[k2] != null) els[i].setAttribute('aria-label', d[k2]); }
     els = document.querySelectorAll('[data-i18n-alt]');
     for (i = 0; i < els.length; i++) { var k3 = els[i].getAttribute('data-i18n-alt'); if (d[k3] != null) els[i].setAttribute('alt', d[k3]); }
+    els = document.querySelectorAll('a[data-mail]');
+    for (i = 0; i < els.length; i++) els[i].setAttribute('href', 'mailto:festivals@luuppoint.com?subject=' + encodeURIComponent(d.mailSubj) + '&body=' + encodeURIComponent(d.mailBody));
+    var code = lang.toUpperCase();
+    if (langCode) langCode.textContent = code;
+    if (langBtn) langBtn.setAttribute('aria-label', code + ' \u2013 Idioma / Language');
     els = document.querySelectorAll('.lb');
-    for (i = 0; i < els.length; i++) els[i].setAttribute('aria-pressed', els[i].getAttribute('data-lang') === lang ? 'true' : 'false');
-    document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'en-GB';
+    for (i = 0; i < els.length; i++) { if (els[i].getAttribute('data-lang') === lang) els[i].setAttribute('aria-current', 'true'); else els[i].removeAttribute('aria-current'); }
+    document.documentElement.lang = { pt: 'pt-PT', es: 'es-ES', en: 'en-GB' }[lang];
     document.title = M[lang].title;
     setMeta('meta[name="description"]', M[lang].desc);
     setMeta('meta[property="og:title"]', M[lang].title);
     setMeta('meta[property="og:description"]', M[lang].desc);
+    vcSync();
     if (save) { try { window.localStorage.setItem('luup-lang', lang); } catch (e) {} }
   }
   apply(lang, false);
+  function menuOpen(o, back) {
+    langMenu.hidden = !o;
+    langBtn.setAttribute('aria-expanded', o ? 'true' : 'false');
+    if (o) { var cur = langMenu.querySelector('[aria-current="true"]'); if (cur) cur.focus(); }
+    else if (back) langBtn.focus();
+  }
+  langBtn.addEventListener('click', function () { menuOpen(langMenu.hidden, false); });
   var btns = document.querySelectorAll('.lb');
   for (var b = 0; b < btns.length; b++) {
-    btns[b].addEventListener('click', function () { apply(this.getAttribute('data-lang'), true); });
+    btns[b].addEventListener('click', function () { apply(this.getAttribute('data-lang'), true); menuOpen(false, true); });
   }
-  // hero video: always playing, on a loop. `loop` + `muted` + `playsinline` cover the normal case; this restarts it whenever a
-  // browser pauses it (tab switched back, page restored from cache, iOS Low Power Mode that blocks autoplay until the first touch)
-  var hv = document.querySelector('.hero-video');
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !langMenu.hidden) menuOpen(false, true); });
+  document.addEventListener('click', function (e) { if (!langMenu.hidden && !langBox.contains(e.target)) menuOpen(false, false); });
+  langBox.addEventListener('focusout', function (e) { if (!langMenu.hidden && e.relatedTarget && !langBox.contains(e.relatedTarget)) menuOpen(false, false); });
+  // hero video: loops; rests (first frame) under reduced motion; the visitor can pause / play
+  var hv = document.querySelector('.hero-video'), vc = document.getElementById('vctl');
+  var rm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var auto = !(rm && rm.matches);
+  function vcSync() {
+    if (!vc || !hv) return;
+    var p = hv.paused;
+    vc.classList.toggle('is-paused', p);
+    vc.setAttribute('aria-label', T[curLang][p ? 'vPlay' : 'vPause']);
+  }
   if (hv) {
-    var go = function () { var p = hv.play(); if (p && p.catch) p.catch(function () {}); };
-    go();
-    hv.addEventListener('pause', function () { if (!document.hidden) go(); });
+    var go = function () { if (!auto) return; var p = hv.play(); if (p && p.catch) p.catch(function () {}); };
+    if (!auto) { hv.removeAttribute('autoplay'); hv.pause(); try { hv.currentTime = 0; } catch (e) {} } else { go(); }
+    hv.addEventListener('pause', function () { vcSync(); if (!document.hidden) go(); });
+    hv.addEventListener('play', vcSync);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) go(); });
     window.addEventListener('pageshow', go);
     ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (ev) { window.addEventListener(ev, go, { once: true, passive: true }); });
+    if (rm && rm.addEventListener) rm.addEventListener('change', function () { if (rm.matches) { auto = false; hv.pause(); } });
+    var vtoggle = function () {
+      if (hv.paused) { auto = true; var p = hv.play(); if (p && p.catch) p.catch(function () {}); }
+      else { auto = false; hv.pause(); }
+      vcSync();
+    };
+    hv.addEventListener('click', vtoggle);
+    if (vc) {
+      vc.hidden = false;
+      vc.addEventListener('click', vtoggle);
+      vcSync();
+    }
   }
 })();
 </script>
